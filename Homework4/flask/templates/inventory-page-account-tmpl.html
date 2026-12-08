@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+    <head>
+        <title>{{ application_name }}</title>
+    </head>                            
+    <body>
+        <h1>{{ application_name }}</h1>
+        <p>
+            <form>
+                <label for="account">Change account name:</label>
+                <input type="text" id="account" name="account" value="{{ account_name }}"><br/>
+                <input type="submit" value="Submit"><br/>        
+            </form>
+        </p>
+        {%if account_name %}
+        <p>Welcome, {{ account_name }}, to our inventory:</p>
+        {% else %}
+        <p>Here is our current inventory:</p>
+        {% endif %}
+        <br/>
+        <table border='1'>
+            <tr>
+                <th style="width:200px;">Product Name</th>
+                <th style="width:80px;">Price</th>
+                <th style="width:100px;">Qty in Stock</th>
+            </tr>
+            {% for prod_tuple in inv_data %}
+            <tr>
+                <td>{{ prod_tuple[0] | e }}</td> {# apply escaping filter (--> this is a comment) #}
+                <td style='text-align: right;'>${{ prod_tuple[1] }}</td>
+                <td style='text-align: right;'>{{ prod_tuple[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>                        
+    </body>
+</html>

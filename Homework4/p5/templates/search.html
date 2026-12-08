@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Search Comments</title>
+    </head>
+    <body>
+        <h1>Search Comments</h1>
+        <form action="/search" method="get">
+            <label for="search_text">Search text</label>
+            <input type="text" id="search_text" name="search_text" value="{{ search_text }}">
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author" value="{{ author }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <h2>Matching Comments</h2>
+        {% if comments %}
+        <table border="1">
+            <tr>
+                <th>Author</th>
+                <th>Date and Time</th>
+                <th>Comment</th>
+                <th>Hashtags</th>
+            </tr>
+            {% for entry in comments %}
+            <tr>
+                <td>{{ entry.username }}</td>
+                <td>{{ entry.timestamp }}</td>
+                <td style="white-space: pre-wrap;">{{ entry.comment }}</td>
+                <td>{{ entry.hashtags }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No matching comments found.</p>
+        {% endif %}
+
+        <p><a href="/">Back to the comment board</a></p>
+    </body>
+</html>

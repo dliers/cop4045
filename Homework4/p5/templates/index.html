@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Comment Board</title>
+    </head>
+    <body>
+        <h1>Comment Board</h1>
+
+        {% if username %}
+        <p>Welcome, {{ username }}!</p>
+        {% else %}
+        <p>Welcome to the comment board!</p>
+        {% endif %}
+
+        {% if error %}
+        <p>{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            <p>
+                <label for="username">Username</label><br>
+                <input type="text" id="username" name="username" value="{{ username }}" required>
+            </p>
+            <p>
+                <label for="hashtags">Hashtags (optional)</label><br>
+                <input type="text" id="hashtags" name="hashtags" value="{{ hashtags }}">
+            </p>
+            <p>
+                <label for="comment">Comment</label><br>
+                <textarea id="comment" name="comment" rows="4" cols="40" required>{{ comment }}</textarea>
+            </p>
+            <button type="submit">Send Comment</button>
+        </form>
+
+        <h2>Search Comments</h2>
+        <form action="/search" method="get">
+            <label for="search_text">Search text</label>
+            <input type="text" id="search_text" name="search_text">
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author">
+            <button type="submit">Search</button>
+        </form>
+
+        <h2>Comments</h2>
+        {% if comments %}
+        <table border="1">
+            <tr>
+                <th>Author</th>
+                <th>Date and Time</th>
+                <th>Comment</th>
+                <th>Hashtags</th>
+            </tr>
+            {% for entry in comments %}
+            <tr>
+                <td>{{ entry.username }}</td>
+                <td>{{ entry.timestamp }}</td>
+                <td style="white-space: pre-wrap;">{{ entry.comment }}</td>
+                <td>{{ entry.hashtags }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p>No comments yet.</p>
+        {% endif %}
+
+        <p>Program author: Daniel Liers</p>
+    </body>
+</html>

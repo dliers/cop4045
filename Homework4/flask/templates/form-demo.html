@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Demo Form</title>
+    </head>                            
+    <body>
+        <h1>Student Data Form</h1>
+
+        {% if name %}
+        <h2>Welcome, {{ name }} to the student form</h2>
+        {% endif %}
+
+        <p>Enter student info:</p>
+
+
+        <!--<form action="/studentform"> -->
+        <form>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" value="{{ name }}"><br/>
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address" value="{{ address }}"><br/>
+            <label for="comment">Comments:</label>
+            <textarea name="comment" value="">{{ comment }}</textarea><br/><br/>
+            
+            <input type="radio" id="graduate" name="program" value="graduate">
+            <label for="program">Graduate</label><br/>
+            <input type="radio" id="undergraduate" name="program" value="undergraduate">            
+            <label for="program">Undergraduate</label><br/><br/>
+            <input type="submit" value="Submit"><br/>
+        </form>         
+    </body>
+</html>

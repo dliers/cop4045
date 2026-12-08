@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- COP 4045 Shopping Cart Flask demo. Instructor: Dr. I.Cardei -->
+<html>
+    <head>
+        <title>{{ application_name }}</title>
+    </head>                            
+    <body>
+        <h1>{{ application_name }}</h1>
+        <form>
+            <p>
+                <label for="account">Change account name:</label>
+                <input type="text" id="account" name="account" value="{{ account_name }}"><br/>
+            </p>
+            {%if account_name %}
+            <p>Welcome, {{ account_name }}, to our inventory:</p>
+            {% else %}
+            <p>Here is our current inventory:</p>
+            {% endif %}
+            <br/>
+            <table border='1'>
+                <tr>
+                    <th style="width:100px;">Product ID</th>
+                    <th style="width:200px;">Product Name</th>
+                    <th style="width:80px;">Price</th>
+                    <th style="width:100px;">Qty in Stock</th>
+                    <th style="width:80px;">Qty to Add to Cart</th>
+                </tr>
+                {% for prod_id in inv_data %}
+                <tr>
+                    <td>{{ prod_id }}</td>
+                    <td>{{ inv_data[prod_id][0] | e }}</td> {# apply escaping filter (--> this is a comment) #}
+                    <td style='text-align: right;'>${{ inv_data[prod_id][1] }}</td>
+                    <td style='text-align: right;'>{{ inv_data[prod_id][2] }}</td>
+                    <td style='text-align: right;'>
+                        <input type="text" id="account" name="{{ prod_id }}" value="{{ cart_data[prod_id] }}"/>
+                    </td>                    
+                </tr>
+                {% endfor %}
+            </table> <br/>
+            <input type="submit" value="Update Shopping Cart"><br/>        
+        </form>
+        <p>The cart total is ${{ cart_price }}.</p>
+        <p>Click <a href="{{ emptycarturl }}">here</a> to delete {{ account_name }}'s shopping cart.</p>
+    </body>
+</html>

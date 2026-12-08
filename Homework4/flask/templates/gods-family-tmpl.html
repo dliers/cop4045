@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+    <head>
+        {% if title %}
+        <title>{{ title }}</title>
+        {% else %}
+        <title>Family Matters</title>
+        {% endif %}
+    </head>                            
+    <body>
+        <h1>{{ god_name }}'s Family</h1>
+        
+        {% for relative in relatives %}
+        <p><b>{{ relative.name }}</b> is {{ god_name }}'s {{ relative.role }}. </p>
+        {% endfor %}
+    </body>
+</html>
