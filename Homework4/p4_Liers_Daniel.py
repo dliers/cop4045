@@ -36,13 +36,8 @@ def main():
 
     filename = "florida-keys-800-480.jpg"
 
-    # Load the original photograph
     img = image_load(filename)
-
-    # Apply the miniature effect
     miniature = img_miniature(img)
-
-    # Save the resulting photograph
     image_save("florida-keys-miniature.png", miniature)
 
     print("Miniature effect applied successfully.")

@@ -12,14 +12,8 @@ def image_load(filename):
 # Part A: Convert the color image to black and white
 def convert_bw(img):
     
-
-    # Calculate the average of the RGB values
     gray = np.uint8(np.mean(img, axis=2))
-
-    # Create an empty image with the same shape and data type
     bw_img = np.zeros(img.shape, dtype=np.uint8)
-
-    # Use broadcasting to assign the grayscale values
     bw_img[:, :, :] = gray[:, :, np.newaxis]
 
     return bw_img
@@ -27,26 +21,19 @@ def convert_bw(img):
 # Part B: Generate the transition images
 def image_gen(filename, steps=30):
     
-
-    # Load the original color image
     img1 = image_load(filename)
-
-    # Create the black and white version
     img2 = convert_bw(img1)
 
-    # Transition from color to black and white and back
     svalues = np.hstack([
         np.linspace(0.0, 1.0, steps),
         np.linspace(1.0, 0.0, steps)
     ])
 
-    # Create the intermediate images
     images = [
         np.uint8(img1 * (1.0 - s) + img2 * s)
         for s in svalues
     ]
 
-    # Continuously yield the transition images
     while True:
         for img in images:
             yield img
@@ -65,7 +52,6 @@ im = plt.imshow(
 
 imggen = image_gen(filename, steps=30)
 
-# Update the animation frame
 def updatefig(*args):
     global imggen
 
@@ -74,7 +60,6 @@ def updatefig(*args):
 
     return (im,)
 
-# Create and display the animation
 ani = animation.FuncAnimation(
     fig,
     updatefig,
